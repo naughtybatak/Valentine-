@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You My Love Pragya ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  height:100vh;
+  background:#ffe6f0;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.active{display:flex}
+h1{
+  color:#d63384;
+  font-size:2.3em;
+  margin-bottom:10px;
+}
+
+/* NO TEXT BETWEEN QUESTION & BUTTON */
+#noMessage{
+  color:black;
+  font-size:1.1em;
+  margin:10px 0;
+  min-height:24px;
+}
+
+.buttons{
+  position:relative;
+  margin-top:10px;
+}
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+}
+#yesBtn{background:#ff4d6d;color:white}
+#noBtn{
+  background:#fff;
+  color:#ff4d6d;
+  position:absolute;
+  left:130px;
+}
+
+/* HEART BUTTON */
+.heartBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:70px;
+  height:70px;
+  background:#ff6f91;
+  clip-path:polygon(50% 15%,61% 0,100% 0,100% 37%,50% 100%,0 37%,0 0,39% 0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* EMOJI FALL */
+.emoji{
+  position:absolute;
+  top:-20px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+
+/* ENVELOPE */
+.envelope{
+  width:160px;
+  height:110px;
+  background:#ffb3c6;
+  position:relative;
+  cursor:pointer;
+  animation:jump 1.2s infinite;
+}
+.envelope::before{
+  content:'';
+  position:absolute;
+  width:0;height:0;
+  border-left:80px solid transparent;
+  border-right:80px solid transparent;
+  border-top:60px solid #ff8fab;
+  top:0;
+  left:0;
+}
+@keyframes jump{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* LETTER */
+.letter{
+  width:280px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  animation:pop 0.6s forwards;
+}
+@keyframes pop{
+  from{transform:scale(0)}
+  to{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <h1>Will you be my Valentine, Pragya? ❤️</h1>
+  <div id="noMessage"></div>
+  <div class="buttons">
+    <button id="yesBtn">YES ❤️</button>
+    <button id="noBtn">NO 👅</button>
+  </div>
+</div>
+
+<!-- DAY SCREENS -->
+<div class="screen" id="day">
+  <h1 id="dayText"></h1>
+  <div class="heartBtn" onclick="nextDay()">CLICK<br>HERE</div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+  <h1>Something special for you 💌</h1>
+  <div class="envelope" onclick="openLetter()"></div>
+</div>
+
+<script>
+const days=[
+ {text:"🌹 Roses for my love — Happy Rose Day!",emoji:"🌹"},
+ {text:"🤗 A warm hug just for you — Happy Hug Day!",emoji:"🤗"},
+ {text:"💋 A sweet kiss sealed with love — Happy Kiss Day!",emoji:"💋"},
+ {text:"🍫 Chocolate sweeter than me — Happy Chocolate Day!",emoji:"🍫"},
+ {text:"🧸 Teddy hugs forever — Happy Teddy Day!",emoji:"🧸"},
+ {text:"💍 My promise is you — Happy Promise Day!",emoji:"💍"},
+ {text:"❤️ My forever Valentine — Happy Valentine’s Day!",emoji:"❤️"}
+];
+
+const noTexts=[
+ "Are you sure Pragya? 🥺",
+ "Soch lo ache se 😭",
+ "Dil toot jayega 💔",
+ "Itna bhi kya bhaav 😢",
+ "Please Pragya 🥹❤️",
+ "Ab toh YES hi bol do 😭"
+];
+
+let index=0;
+let noCount=0;
+
+/* YES CLICK */
+document.getElementById("yesBtn").onclick=()=>{
+  emojiBurst("❤️");
+  setTimeout(showDay,400);
+};
+
+/* NO CLICK */
+document.getElementById("noBtn").onclick=()=>{
+  const btn=document.getElementById("noBtn");
+  const msg=document.getElementById("noMessage");
+
+  noCount++;
+  msg.innerText=noTexts[noCount % noTexts.length];
+
+  btn.style.left=Math.random()*220+"px";
+  btn.style.top=Math.random()*100+"px";
+
+  emojiBurst("💔");
+};
+
+/* SHOW DAYS */
+function showDay(){
+  document.getElementById("s1").classList.remove("active");
+  document.getElementById("day").classList.add("active");
+  loadDay();
+}
+
+function loadDay(){
+  document.getElementById("dayText").innerText=days[index].text;
+  startEmoji(days[index].emoji);
+}
+
+function nextDay(){
+  index++;
+  if(index<days.length){
+    loadDay();
+  }else{
+    document.getElementById("day").classList.remove("active");
+    document.getElementById("final").classList.add("active");
+  }
+}
+
+/* EMOJI FALL */
+function startEmoji(e){
+  setInterval(()=>{
+    const em=document.createElement("div");
+    em.className="emoji";
+    em.innerText=e;
+    em.style.left=Math.random()*100+"%";
+    em.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(em);
+    setTimeout(()=>em.remove(),5000);
+  },350);
+}
+
+/* EMOJI BURST */
+function emojiBurst(e){
+  for(let i=0;i<12;i++){
+    const em=document.createElement("div");
+    em.className="emoji";
+    em.innerText=e;
+    em.style.left=45+Math.random()*10+"%";
+    em.style.animationDuration="2s";
+    document.body.appendChild(em);
+    setTimeout(()=>em.remove(),2000);
+  }
+}
+
+/* LETTER */
+function openLetter(){
+  document.getElementById("final").innerHTML=`
+    <div class="letter">
+      <h3>My love 💖</h3>
+      <p>
+      I'll always be your safe place 🥹❤️<br><br>
+      I'll love you constant for whole life.<br><br>
+      Now what are you waiting for?<br>
+      This is the time for the perfect kiss 😭💋<br><br>
+      Let's celebrate this Valentine 💕
+      </p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
